@@ -14238,5 +14238,23 @@ const VAR = null;
 })();
 </script>
 
+<script id="upd-stamp-js">
+(function(){
+  try{
+    var src=document.getElementById('shellInfoStamp'); if(!src) return;
+    var d=new Date(src.getAttribute('data-stamp')); if(isNaN(d)) return;
+    var tgl=d.toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric'});
+    var jam=d.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false}).replace('.',':');
+    var txt=tgl+', '+jam+' WIB';
+    var ov=document.getElementById('ovAsOfDate'); if(ov) ov.textContent=txt;
+    document.querySelectorAll('.shell-page .masthead-right').forEach(function(mr){
+      if(mr.querySelector('#ovAsOfDate')||mr.querySelector('.upd-stamp')) return;
+      var el=document.createElement('div'); el.className='asof upd-stamp';
+      el.innerHTML='Diperbarui <span style="color:var(--gold)">'+txt+'</span>';
+      mr.appendChild(el);
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
